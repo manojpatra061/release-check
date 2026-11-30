@@ -1,7 +1,7 @@
 import { GraphQLError } from "graphql";
-import { prisma } from "../lib/prisma";
-import { RELEASE_STEPS } from "../constants/release-steps";
-import { CreateReleaseSchema } from "@/schemas/release.schema";
+import { prisma } from "../lib/prisma.js";
+import { RELEASE_STEPS } from "../constants/release-steps.js";
+import { CreateReleaseSchema } from "@/schemas/release.schema.js";
 
 function getStatus(completedSteps: string[]) {
   if (completedSteps.length === 0) {

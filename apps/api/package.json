@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "prisma generate --config prisma7.config.ts && tsc",
+    "build": "prisma generate --config prisma7.config.ts && tsc && tsc-alias",
     "start": "node dist/server.js",
     "db:deploy": "prisma migrate deploy --config prisma7.config.ts"
   },
@@ -32,6 +32,7 @@
     "@types/node": "^20.19.43",
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
+    "tsc-alias": "^1.9.12",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
