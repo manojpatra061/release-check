@@ -13,6 +13,7 @@ async function startServer() {
   const server = new ApolloServer({
     typeDefs,
     resolvers,
+    introspection: true,
   });
 
   await server.start();
