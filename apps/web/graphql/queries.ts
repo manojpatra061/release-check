@@ -15,3 +15,26 @@ export const GET_RELEASES: TypedDocumentNode<
     }
   }
 `;
+
+export const GET_RELEASE: TypedDocumentNode<
+  { release: Release | null },
+  {
+    id: string;
+  }
+> = gql`
+  query GetRelease($id: ID!) {
+    release(id: $id) {
+      id
+      name
+      date
+      status
+      additionalInfo
+      completedSteps
+      steps {
+        id
+        label
+        completed
+      }
+    }
+  }
+`;

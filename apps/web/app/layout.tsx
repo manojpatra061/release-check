@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ApolloWrapper } from "./ApolloWrapper";
 import { Toaster } from "@/components/ui/toast";
+import { Header } from "@/components/header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,10 +26,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <ApolloWrapper>{children}</ApolloWrapper>
+      <body>
+        <Header />
+        <main className="px-5">
+          <Wrappers>
+            <MainContent>{children}</MainContent>
+          </Wrappers>
+        </main>
         <Toaster />
       </body>
     </html>
+  );
+}
+
+function Wrappers({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <ApolloWrapper>{children}</ApolloWrapper>
+    </>
+  );
+}
+function MainContent({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <div className="max-w-3xl m-auto">{children}</div>
+    </>
   );
 }

@@ -199,7 +199,7 @@ export function CreateNewReleaseDialog() {
     <Dialog>
       <form>
         <DialogTrigger
-          render={<Button variant="outline">Create New Release</Button>}
+          render={<Button>Create New Release</Button>}
         />
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>

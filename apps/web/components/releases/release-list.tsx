@@ -10,7 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { CreateNewReleaseDialog } from "./create-release-dialog";
+import Link from "next/link";
+import { Eye, Trash } from "lucide-react";
+import { Button, buttonVariants } from "../ui/button";
 
 export function ReleaseList() {
   const { loading, error, data } = useQuery(GET_RELEASES);
@@ -24,35 +26,37 @@ export function ReleaseList() {
   }
 
   return (
-    <div>
-      <div className="flex flex-row justify-between items-center">
-        <h1>All releases</h1>
-        <CreateNewReleaseDialog />
-      </div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-25">Release</TableHead>
-            <TableHead>Date</TableHead>
-            <TableHead>Status</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {data.releases.map((release) => (
-            <TableRow key={release.id}>
-              <TableCell className="font-medium">{release.name}</TableCell>
-              <TableCell>
-                {new Date(Number(release.date)).toLocaleDateString()}
-              </TableCell>
-              <TableCell>{release.status}</TableCell>
-              <TableCell className="text-right">
-                <a href="#">view</a>
-              </TableCell>
-              <TableCell className="text-right">Delete</TableCell>
-            </TableRow>
+    <Table>
+      <TableHeader>
+        <TableRow className="border border-black">
+          {["Release", "Date", "Status"].map((tableHead) => (
+            <TableHead key={tableHead} className="font-extrabold">
+              {tableHead}
+            </TableHead>
           ))}
-        </TableBody>
-      </Table>
-    </div>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {data.releases.map((release) => (
+          <TableRow key={release.id}>
+            <TableCell className="font-medium">{release.name}</TableCell>
+            <TableCell>
+              {new Date(Number(release.date)).toLocaleDateString()}
+            </TableCell>
+            <TableCell>{release.status}</TableCell>
+            <TableCell className="text-right">
+              <Link href={`/release/${release.id}`} className={buttonVariants({variant: "outline"})}>
+                <Eye />
+              </Link>
+            </TableCell>
+            <TableCell className="text-right">
+              <Button variant={"destructive"}>
+                <Trash />
+              </Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
