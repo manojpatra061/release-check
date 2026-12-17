@@ -31,10 +31,16 @@ export const typeDefs = gql`
     additionalInfo: String
   }
 
+  input StepInput {
+    stepId: ID!
+    completed: Boolean!
+  }
+
   input UpdateReleaseInput {
     name: String
     date: String
     additionalInfo: String
+    steps: [StepInput]
   }
 
   type Query {

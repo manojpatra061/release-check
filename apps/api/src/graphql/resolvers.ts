@@ -2,6 +2,7 @@ import { GraphQLError } from "graphql";
 import { prisma } from "../lib/prisma.js";
 import { RELEASE_STEPS } from "../constants/release-steps.js";
 import { CreateReleaseSchema } from "@/schemas/release.schema.js";
+import { Prisma } from "@/generated/prisma/client.js";
 
 function getStatus(completedSteps: string[]) {
   if (completedSteps.length === 0) {
@@ -51,7 +52,7 @@ export const resolvers = {
       return prisma.release.create({
         data: {
           ...validatedInput,
-          date: new Date(validatedInput.date),
+          date: new Date(validatedInput.date).toISOString(),
         },
       });
     },
@@ -67,18 +68,38 @@ export const resolvers = {
           name?: string;
           date?: string;
           additionalInfo?: string | null;
+          steps?: { stepId: string; completed: boolean }[];
         };
       },
     ) => {
-      // todo: validate incoming name date ainfo(nonnull)
+      // parse fn
+      const parseSteps = (
+        steps: Exclude<(typeof input)["steps"], undefined>,
+      ): string[] => {
+        const res: string[] = [];
+        for (let i = 0; i < steps.length; i++) {
+          if (steps[i].completed) {
+            res.push(steps[i].stepId);
+          }
+        }
+        return res;
+      };
+
+      const completedSteps: string[] = input.steps
+        ? parseSteps(input.steps)
+        : [];
+
+      const data: Prisma.ReleaseUpdateInput = {};
+
+      if (input.name) data.name = input.name;
+      if (input.additionalInfo) data.additionalInfo = input.additionalInfo;
+      if (input.date) data.date = new Date(input.date).toISOString();
+      if (completedSteps.length > 0) data.completedSteps = completedSteps;
       return prisma.release.update({
         where: {
           id: Number(id),
         },
-        data: {
-          ...input,
-          ...(input.date ? { date: new Date(input.date) } : {}),
-        },
+        data,
       });
     },
 
