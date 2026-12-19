@@ -6,6 +6,7 @@ import { expressMiddleware } from "@as-integrations/express5";
 
 import { typeDefs } from "./graphql/typeDefs.js";
 import { resolvers } from "./graphql/resolvers.js";
+import { chatRouteHandler } from "./route-handlers/chat.route-handler.js";
 
 async function startServer() {
   const app = express();
@@ -18,6 +19,7 @@ async function startServer() {
 
   await server.start();
 
+  app.get("/analyze-release/:id", chatRouteHandler);
   app.use("/graphql", cors(), express.json(), expressMiddleware(server));
 
   const PORT = process.env.PORT || 4000;

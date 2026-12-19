@@ -1,20 +1,12 @@
 import { GraphQLError } from "graphql";
 import { prisma } from "../lib/prisma.js";
-import { RELEASE_STEPS } from "../constants/release-steps.js";
+import {
+  getReleaseStatus,
+  getReleaseSteps,
+  RELEASE_STEPS,
+} from "../constants/release-steps.js";
 import { CreateReleaseSchema } from "@/schemas/release.schema.js";
 import { Prisma } from "@/generated/prisma/client.js";
-
-function getStatus(completedSteps: string[]) {
-  if (completedSteps.length === 0) {
-    return "planned";
-  }
-
-  if (completedSteps.length === RELEASE_STEPS.length) {
-    return "done";
-  }
-
-  return "ongoing";
-}
 
 export const resolvers = {
   Query: {
@@ -159,16 +151,11 @@ export const resolvers = {
   },
 
   Release: {
-    status: (release: { completedSteps: string[] }) => {
-      return getStatus(release.completedSteps);
-    },
+    status: (release: { completedSteps: string[] }) =>
+      getReleaseStatus(release.completedSteps),
 
-    steps: (release: { completedSteps: string[] }) => {
-      return RELEASE_STEPS.map((step) => ({
-        ...step,
-        completed: release.completedSteps.includes(step.id),
-      }));
-    },
+    steps: (release: { completedSteps: string[] }) =>
+      getReleaseSteps(release.completedSteps),
 
     // todo: create dates resolveds for Date fields in prisma schema. task: convert Date to isostring
   },

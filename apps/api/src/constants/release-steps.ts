@@ -32,3 +32,30 @@ export const RELEASE_STEPS = [
     label: "Production deployment verified",
   },
 ] as const;
+
+// helpers
+
+function getStatus(completedSteps: string[]) {
+  if (completedSteps.length === 0) {
+    return "planned";
+  }
+
+  if (completedSteps.length === RELEASE_STEPS.length) {
+    return "done";
+  }
+
+  return "ongoing";
+}
+
+// Reusable functions
+
+export function getReleaseStatus(completedSteps: string[]) {
+  return getStatus(completedSteps);
+}
+
+export function getReleaseSteps(completedSteps: string[]) {
+  return RELEASE_STEPS.map((step) => ({
+    ...step,
+    completed: completedSteps.includes(step.id),
+  }));
+}
