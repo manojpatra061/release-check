@@ -23,6 +23,7 @@ import { Checkbox } from "../ui/checkbox";
 import { useEffect } from "react";
 import { Spinner } from "../ui/spinner";
 import { Badge } from "../ui/badge";
+import { CreateAiAnalyzeDialog } from "./create-ai-analyze-dialog";
 
 export function DisplayRelease({ id }: { id: string }) {
   const { data, loading, error } = useQuery(GET_RELEASE, {
@@ -147,137 +148,143 @@ export function DisplayRelease({ id }: { id: string }) {
     }
   }
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
-      <section className="flex flex-row justify-between">
-        <Controller
-          name="name"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="font-bold">
-                Release name
-              </FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                placeholder="Release name"
-                autoComplete="off"
-              />
-            </Field>
-          )}
-        />
-        <Controller
-          name="date"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className="font-bold">Date</FieldLabel>
-              <Popover>
-                <PopoverTrigger
-                  render={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      id="date-picker"
-                      className="justify-start font-normal"
-                    >
-                      {field.value
-                        ? dayjs(field.value).format("MMMM D, YYYY")
-                        : "Pick a date"}
-                    </Button>
-                  }
+    <>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+      >
+        <section className="flex flex-row justify-between">
+          <Controller
+            name="name"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name} className="font-bold">
+                  Release name
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Release name"
+                  autoComplete="off"
                 />
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={
-                      field.value
-                        ? dayjs(field.value).toDate()
-                        : dayjs().toDate()
-                    }
-                    onSelect={(date) =>
-                      field.onChange(
-                        date ? dayjs(date).format("MMMM D, YYYY") : "",
-                      )
+              </Field>
+            )}
+          />
+          <Controller
+            name="date"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel className="font-bold">Date</FieldLabel>
+                <Popover>
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        id="date-picker"
+                        className="justify-start font-normal"
+                      >
+                        {field.value
+                          ? dayjs(field.value).format("MMMM D, YYYY")
+                          : "Pick a date"}
+                      </Button>
                     }
                   />
-                </PopoverContent>
-              </Popover>
-            </Field>
-          )}
-        />
-      </section>
-      <section>
-        <Controller
-          name="steps"
-          control={form.control}
-          render={({ field, fieldState }) => {
-            return (
-              <FieldSet>
-                <FieldGroup data-slot="checkbox-group">
-                  {release.steps.map((step) => (
-                    <Field
-                      key={step.id}
-                      orientation="horizontal"
-                      data-invalid={fieldState.invalid}
-                    >
-                      <Checkbox
-                        id={`form-rhf-checkbox-${step.id}`}
-                        name={field.name}
-                        aria-invalid={fieldState.invalid}
-                        checked={
-                          field.value?.find((s) => s.stepId === step.id)
-                            ?.completed ?? false
-                        }
-                        onCheckedChange={(checked) => {
-                          const stepId = step.id;
-                          const updatedSteps = field.value?.map((step) =>
-                            step.stepId === stepId
-                              ? { ...step, completed: checked }
-                              : step,
-                          );
-                          field.onChange(updatedSteps);
-                        }}
-                      />
-                      <FieldLabel
-                        htmlFor={`form-rhf-checkbox-${step.id}`}
-                        className="font-normal"
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={
+                        field.value
+                          ? dayjs(field.value).toDate()
+                          : dayjs().toDate()
+                      }
+                      onSelect={(date) =>
+                        field.onChange(
+                          date ? dayjs(date).format("MMMM D, YYYY") : "",
+                        )
+                      }
+                    />
+                  </PopoverContent>
+                </Popover>
+              </Field>
+            )}
+          />
+        </section>
+        <section>
+          <Controller
+            name="steps"
+            control={form.control}
+            render={({ field, fieldState }) => {
+              return (
+                <FieldSet>
+                  <FieldGroup data-slot="checkbox-group">
+                    {release.steps.map((step) => (
+                      <Field
+                        key={step.id}
+                        orientation="horizontal"
+                        data-invalid={fieldState.invalid}
                       >
-                        {step.label}
-                      </FieldLabel>
-                    </Field>
-                  ))}
-                </FieldGroup>
-              </FieldSet>
-            );
-          }}
-        />
-      </section>
-      <section>
-        <Controller
-          name="additionalInfo"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name} className="font-bold">
-                Additional Information
-              </FieldLabel>
+                        <Checkbox
+                          id={`form-rhf-checkbox-${step.id}`}
+                          name={field.name}
+                          aria-invalid={fieldState.invalid}
+                          checked={
+                            field.value?.find((s) => s.stepId === step.id)
+                              ?.completed ?? false
+                          }
+                          onCheckedChange={(checked) => {
+                            const stepId = step.id;
+                            const updatedSteps = field.value?.map((step) =>
+                              step.stepId === stepId
+                                ? { ...step, completed: checked }
+                                : step,
+                            );
+                            field.onChange(updatedSteps);
+                          }}
+                        />
+                        <FieldLabel
+                          htmlFor={`form-rhf-checkbox-${step.id}`}
+                          className="font-normal"
+                        >
+                          {step.label}
+                        </FieldLabel>
+                      </Field>
+                    ))}
+                  </FieldGroup>
+                </FieldSet>
+              );
+            }}
+          />
+        </section>
+        <section>
+          <Controller
+            name="additionalInfo"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name} className="font-bold">
+                  Additional Information
+                </FieldLabel>
 
-              <Textarea
-                {...field}
-                className="min-h-10"
-                id={field.name}
-                placeholder="Type your message here."
-              />
-            </Field>
-          )}
-        />
-      </section>
-      <Button type="submit" disabled={updateReleaseLoading}>
-        {updateReleaseLoading ? "updating..." : "Update Release"}
-      </Button>
-    </form>
+                <Textarea
+                  {...field}
+                  className="min-h-10"
+                  id={field.name}
+                  placeholder="Type your message here."
+                />
+              </Field>
+            )}
+          />
+        </section>
+        <Button type="submit" disabled={updateReleaseLoading}>
+          {updateReleaseLoading ? "updating..." : "Update Release"}
+        </Button>
+      </form>
+      <CreateAiAnalyzeDialog releaseId={id} />
+    </>
   );
 }
 

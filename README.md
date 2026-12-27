@@ -30,3 +30,5 @@
    - `pnpm --filter web run build`
    - `pnpm --filter web run start` (it should should display graphql api url like http://localhost:3000/ in you terminal.)
    - > **NOTE**: If you want to start development server, you can skip build and start process and simply run `pnpm --filter web run dev`.
+
+## Run locally using Docker

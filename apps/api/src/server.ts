@@ -19,7 +19,7 @@ async function startServer() {
 
   await server.start();
 
-  app.get("/analyze-release/:id", chatRouteHandler);
+  app.get("/analyze-release/:id", cors(), chatRouteHandler);
   app.use("/graphql", cors(), express.json(), expressMiddleware(server));
 
   const PORT = process.env.PORT || 4000;
