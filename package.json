@@ -18,8 +18,5 @@
   },
   "packageManager": "pnpm@11.23.0",
   "type": "module",
-  "dependencies": {
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
-  }
+  "dependencies": {}
 }
